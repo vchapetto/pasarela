@@ -1,0 +1,23 @@
+Compiler run successful!
+
+Ran 5 tests for test/Counter.t.sol:CounterTest
+[PASS] testFuzz_SetNumber(uint256) (runs: 256, μ: 53956, ~: 54517)
+[PASS] test_Emits_NumberSet() (gas: 56704)
+[PASS] test_Increment() (gas: 53867)
+[PASS] test_Increment_RevertsAtMax() (gas: 78857)
+[PASS] test_SetNumber_RevertsIfNotOwner() (gas: 33707)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 13.43ms (7.15ms CPU time)
+
+Ran 9 tests for test/PagoToken.t.sol:PagoTokenTest
+[PASS] testFuzz_Transfer(uint256) (runs: 256, μ: 79966, ~: 81292)
+[PASS] test_ApproveAndTransferFrom() (gas: 135752)
+[PASS] test_InitialSupplyGoesToOwner() (gas: 24011)
+[PASS] test_MintPorElDueno() (gas: 78854)
+[PASS] test_MintRevertsIfNotOwner() (gas: 36937)
+[PASS] test_NombreYSimbolo() (gas: 25696)
+[PASS] test_Permit() (gas: 121735)
+[PASS] test_TransferEmiteEvento() (gas: 68461)
+[PASS] test_TransferRevierteSinSaldo() (gas: 39666)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 17.11ms (13.08ms CPU time)
+
+Ran 2 test suites in 121.58ms (30.55ms CPU time): 14 tests passed, 0 failed, 0 skipped (14 total tests)
