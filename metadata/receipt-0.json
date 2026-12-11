@@ -1,0 +1,10 @@
+{
+  "name": "Recibo de pago #0",
+  "description": "Comprobante de un pago realizado en la pasarela de EcoBici Smart.",
+  "image": "ipfs://bafkreiddmmrbafqqcwjesqpl4vjeplpidnanuf6jh6fdxmygfrcprlyguq",
+  "attributes": [
+    { "trait_type": "Token de pago", "value": "ECOBI" },
+    { "trait_type": "Red", "value": "Base Sepolia" },
+    { "trait_type": "Monto", "value": "10" }
+  ]
+}
