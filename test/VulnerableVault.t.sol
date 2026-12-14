@@ -45,15 +45,22 @@ contract VulnerableVaultTest is Test {
         vault.deposit{value: 5 ether}();
     }
 
-    function test_ReentrancyAttackStealsFunds() public {
-        // El atacante deposita solo 1 ETH
+    function test_ReentrancyAttackFailsAfterPatch() public {
+        // Con CEI + nonReentrant, el reingreso revierte y todo el ataque se cancela
+        vm.expectRevert(bytes("transfer failed"));
         attacker.attack{value: 1 ether}();
 
-        console.log("Saldo del atacante (wei):", address(attacker).balance);
-        console.log("Saldo del vault (wei):", address(vault).balance);
+        // Los fondos de Alice y Bob siguen en el vault
+        assertEq(address(vault).balance, 10 ether);
+        assertEq(vault.balances(alice), 5 ether);
+        assertEq(vault.balances(bob), 5 ether);
+    }
 
-        // Se llevo mas de lo que deposito: los 11 ETH del vault
-        assertGt(address(attacker).balance, 1 ether);
-        assertEq(address(vault).balance, 0);
+    function test_HonestUserCanWithdraw() public {
+        // Un usuario comun puede seguir retirando lo suyo
+        vm.prank(alice);
+        vault.withdraw();
+        assertEq(alice.balance, 5 ether);
+        assertEq(vault.balances(alice), 0);
     }
 }

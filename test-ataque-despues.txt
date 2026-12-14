@@ -1,0 +1,39 @@
+Compiling 3 files with Solc 0.8.39
+Solc 0.8.39 finished in 791.33ms
+Compiler run successful!
+
+Ran 1 test for test/VulnerableVault.t.sol:VulnerableVaultTest
+[FAIL: transfer failed] test_ReentrancyAttackStealsFunds() (gas: 82301)
+Traces:
+  [82301] VulnerableVaultTest::test_ReentrancyAttackStealsFunds()
+    ├─ [70409] Attacker::attack{value: 1000000000000000000}()
+    │   ├─ [22537] VulnerableVault::deposit{value: 1000000000000000000}()
+    │   │   └─ ← [Stop]
+    │   ├─ [14563] VulnerableVault::withdraw()
+    │   │   ├─ [1249] Attacker::receive{value: 1000000000000000000}()
+    │   │   │   ├─ [454] VulnerableVault::withdraw()
+    │   │   │   │   └─ ← [Revert] ReentrancyGuardReentrantCall()
+    │   │   │   └─ ← [Revert] ReentrancyGuardReentrantCall()
+    │   │   └─ ← [Revert] transfer failed
+    │   └─ ← [Revert] transfer failed
+    └─ ← [Revert] transfer failed
+
+Backtrace:
+  at VulnerableVault.withdraw
+  at Attacker.receive
+  at VulnerableVault.withdraw
+  at Attacker.attack
+  at VulnerableVaultTest.test_ReentrancyAttackStealsFunds
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 2.85ms (400.38µs CPU time)
+
+Ran 1 test suite in 18.38ms (2.85ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/VulnerableVault.t.sol:VulnerableVaultTest
+[FAIL: transfer failed] test_ReentrancyAttackStealsFunds() (gas: 82301)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
