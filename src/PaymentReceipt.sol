@@ -15,9 +15,10 @@ contract PaymentReceipt is ERC721, ERC721URIStorage, Ownable {
 
     function mintReceipt(address to, string calldata uri) external onlyOwner returns (uint256 tokenId) {
         tokenId = _nextTokenId++;
-        _safeMint(to, tokenId);
         _setTokenURI(tokenId, uri);
         emit ReceiptIssued(tokenId, to, uri);
+        // CEI: la llamada externa (onERC721Received del destinatario) va al final
+        _safeMint(to, tokenId);
     }
 
     function tokenURI(uint256 tokenId) public view override(ERC721, ERC721URIStorage) returns (string memory) {
