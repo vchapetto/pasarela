@@ -13,8 +13,8 @@ contract PagoTokenTest is Test {
     address alice = makeAddr("alice");
 
     uint256 constant SUMINISTRO = 1_000_000e6; // 1.000.000 ECOBI
-    uint256 constant VIAJE = 2_100e6;          // 1 viaje = 2.100 ECOBI
-    uint256 constant PASE_MENSUAL = 21_000e6;  // 1 pase = 21.000 ECOBI
+    uint256 constant VIAJE = 2_100e6; // 1 viaje = 2.100 ECOBI
+    uint256 constant PASE_MENSUAL = 21_000e6; // 1 pase = 21.000 ECOBI
 
     function setUp() public {
         token = new PagoToken(owner, SUMINISTRO);
@@ -81,9 +81,7 @@ contract PagoTokenTest is Test {
     function test_TransferRevierteSinSaldo() public {
         // Alice tiene 0 ECOBI e intenta pagar un viaje
         vm.prank(alice);
-        vm.expectRevert(
-            abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, alice, 0, VIAJE)
-        );
+        vm.expectRevert(abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, alice, 0, VIAJE));
         token.transfer(owner, VIAJE);
     }
 
@@ -94,12 +92,10 @@ contract PagoTokenTest is Test {
         uint256 value = PASE_MENSUAL;
         uint256 deadline = block.timestamp + 1 hours;
 
-        bytes32 permitTypehash = keccak256(
-            "Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)"
-        );
-        bytes32 structHash = keccak256(
-            abi.encode(permitTypehash, signer, spender, value, token.nonces(signer), deadline)
-        );
+        bytes32 permitTypehash =
+            keccak256("Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)");
+        bytes32 structHash =
+            keccak256(abi.encode(permitTypehash, signer, spender, value, token.nonces(signer), deadline));
         bytes32 digest = keccak256(abi.encodePacked("\x19\x01", token.DOMAIN_SEPARATOR(), structHash));
 
         (uint8 v, bytes32 r, bytes32 s) = vm.sign(signerKey, digest);
